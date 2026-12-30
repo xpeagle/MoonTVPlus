@@ -1391,3 +1391,26 @@ export async function clearConfigCache() {
   cachedConfig = null as any;
   configInitPromise = null;
 }
+
+// Default sources (TVBox subscription sites + live M3U) when INIT_CONFIG is not set.
+// TVBox subscription: https://raw.githubusercontent.com/WDXwang/maccms-source-checker/main/output/tvbox.json
+process.env.INIT_CONFIG =
+  process.env.INIT_CONFIG ||
+  JSON.stringify({
+    cache_time: 7200,
+    api_site: {
+      bfzy: { api: 'https://bfzyapi.com/api.php/provide/vod', name: '暴风资源' },
+      lzi: { api: 'https://cj.lziapi.com/api.php/provide/vod', name: '量子资源' },
+      wujin: { api: 'https://api.wujinapi.me/api.php/provide/vod', name: '无尽资源' },
+      zy360: { api: 'https://360zy.com/api.php/provide/vod', name: '360资源' },
+      ffzy: { api: 'https://cj.ffzyapi.com/api.php/provide/vod', name: '非凡资源' },
+      guangsu: { api: 'https://api.guangsuapi.com/api.php/provide/vod', name: '光速资源' },
+      hongniu: { api: 'https://hongniuzy2.com/api.php/provide/vod', name: '红牛资源' },
+      jinying: { api: 'https://jinyingzy.com/api.php/provide/vod', name: '金鹰资源' },
+      jszy: { api: 'https://jszyapi.com/api.php/provide/vod/at/json', name: '极速资源' },
+      uku: { api: 'https://api.ukuapi88.com/api.php/provide/vod', name: '优酷资源' },
+    },
+    lives: {
+      zbds: { name: '直播源', url: 'https://live.zbds.top/tv/iptv4.m3u' },
+    },
+  });
