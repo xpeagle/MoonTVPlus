@@ -105,3 +105,14 @@ function getUpstashRedisClient(): Redis {
 
   return client;
 }
+
+// Vercel Marketplace Upstash injects KV_REST_API_*; alias to UPSTASH_*.
+process.env.UPSTASH_URL =
+  process.env.UPSTASH_URL || process.env.KV_REST_API_URL;
+process.env.UPSTASH_TOKEN =
+  process.env.UPSTASH_TOKEN || process.env.KV_REST_API_TOKEN;
+
+
+
+
+
